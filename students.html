@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Directory Table - Manage and search student records at Puerto Princesa Baptist Christian School Inc. Portal.">
+    <title>Student Directory - Puerto Princesa Baptist Christian School Inc.</title>
+    <link rel="icon" type="image/jpeg" href="Logo-icon.jpg">
+    <!-- FontAwesome 6 Vector Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="brand">
+                <img src="Logo-icon.jpg" alt="PPBCS Logo" class="brand-logo">
+                <div class="brand-text">
+                    <h1>Puerto Princesa Baptist Christian School Inc.</h1>
+                    <p>Student Information Web Portal</p>
+                </div>
+            </a>
+
+            <div class="nav-controls">
+                <nav>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+                        <li><a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+                        <li><a href="registration.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> Registration</a></li>
+                        <li><a href="students.html" class="nav-link active"><i class="fa-solid fa-users"></i> Student Directory</a></li>
+                        <li><a href="contact.html" class="nav-link"><i class="fa-solid fa-address-book"></i> Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Mobile Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-Navigation Time Clock Bar (Under Nav) -->
+    <div class="sub-nav-bar">
+        <div class="container sub-nav-content">
+            <div class="clock-widget">
+                <i class="fa-regular fa-clock"></i>
+                <span>System Time:</span>
+                <span id="liveClock">Loading clock...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <section class="hero-section" style="padding: 3rem 0;">
+        <div class="container hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Central Student Database</div>
+            <h1 class="hero-title" style="font-size: 2.25rem;">Student Information Directory</h1>
+            <p class="hero-motto">View, search, filter, and inspect detailed student profiles in real-time.</p>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container section">
+
+        <!-- Table Toolbar Controls -->
+        <div class="table-toolbar">
+            <div class="search-box">
+                <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search by Student ID, Name, or Email...">
+            </div>
+
+            <div class="filter-group">
+                <select id="courseFilter" class="form-control" style="width: auto;">
+                    <option value="">All Program Tracks</option>
+                    <option value="Elementary Department">Elementary Department</option>
+                    <option value="Junior High School">Junior High School</option>
+                    <option value="Senior High - STEM">Senior High - STEM</option>
+                    <option value="Senior High - ABM">Senior High - ABM</option>
+                    <option value="Senior High - HUMSS">Senior High - HUMSS</option>
+                    <option value="Senior High - TVL">Senior High - TVL</option>
+                </select>
+
+                <select id="yearFilter" class="form-control" style="width: auto;">
+                    <option value="">All Grade Levels</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                    <option value="Grade 12">Grade 12</option>
+                </select>
+
+                <span class="badge badge-green" id="studentCountBadge" style="padding: 0.55rem 0.85rem; font-size: 0.85rem;">
+                    Loading count...
+                </span>
+
+                <a href="registration.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New Student</a>
+            </div>
+        </div>
+
+        <!-- Student Data Table -->
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Course / Program</th>
+                        <th>Year Level</th>
+                        <th>Gender</th>
+                        <th>Email Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Populated dynamically via JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- Profile Detail Card Modal (Challenge Feature) -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <button class="modal-close-btn" onclick="closeProfileModal()" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="profile-avatar" id="modalAvatar">S</div>
+                    <div>
+                        <h3 id="modalName" style="color: #ffffff; font-size: 1.25rem;">Student Name</h3>
+                        <p id="modalId" style="color: var(--accent-gold); font-size: 0.875rem; font-weight: 600;">2026-0000</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="profile-detail-grid">
+                    <div>
+                        <div class="profile-item-label">Program Track</div>
+                        <div class="profile-item-value" id="modalCourse">-</div>
+                    </div>
+                    <div>
+                        <div class="profile-item-label">Year Level</div>
+                        <div class="profile-item-value" id="modalYear">-</div>
+                    </div>
+                    <div>
+                        <div class="profile-item-label">Gender</div>
+                        <div class="profile-item-value" id="modalGender">-</div>
+                    </div>
+                    <div>
+                        <div class="profile-item-label">Contact Number</div>
+                        <div class="profile-item-value" id="modalPhone">-</div>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <div class="profile-item-label">Email Address</div>
+                        <div class="profile-item-value" id="modalEmail">-</div>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <div class="profile-item-label">Registration Date</div>
+                        <div class="profile-item-value" id="modalRegDate">-</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button class="btn btn-secondary btn-sm" onclick="closeProfileModal()"><i class="fa-solid fa-xmark"></i> Close Card</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="Logo-icon.jpg" alt="Logo" style="width: 38px; height: 38px; border-radius: 50%;">
+                        <h2>Puerto Princesa Baptist Christian School Inc.</h2>
+                    </div>
+                    <p class="footer-desc">
+                        Founded in 1988, PPBCS Inc. is dedicated to providing quality Bible-based education, nurturing spiritual transformation, character development, and academic excellence.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home Portal</a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> About Department</a></li>
+                        <li><a href="registration.html"><i class="fa-solid fa-angle-right"></i> Student Registration</a></li>
+                        <li><a href="students.html"><i class="fa-solid fa-angle-right"></i> Student Directory</a></li>
+                        <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Office Hours</h3>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-circle-check" style="color: var(--accent-green);"></i> <strong>Mon - Fri:</strong> Open</li>
+                        <li><i class="fa-solid fa-circle-xmark" style="color: var(--accent-red);"></i> <strong>Sat - Sun:</strong> Closed</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Contact Department</h3>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot" style="color: var(--accent-gold);"></i> Manalo corner Valencia street, Puerto Princesa City</li>
+                        <li><i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i> 09458660666</li>
+                        <li><i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i> schoolbaptistchristian@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Puerto Princesa Baptist Christian School Inc. All Rights Reserved.</div>
+                <div>Designed for Student Information Web Portal Laboratory Activity</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

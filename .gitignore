@@ -1,0 +1,5 @@
+# Temporary Python scripts & caches
+__pycache__/
+*.pyc
+build_docx.py
+take_screenshots.py
